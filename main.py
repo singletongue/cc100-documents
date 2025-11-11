@@ -44,8 +44,8 @@ def generate_examples(dataset_file: str) -> Iterator[dict[str, int | str]]:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset_file", type=str, required=True)
-    parser.add_argument("--dataset_repo_id", type=str)
-    parser.add_argument("--dataset_config_name", type=str)
+    parser.add_argument("--output_repo_id", type=str)
+    parser.add_argument("--output_config_name", type=str)
     parser.add_argument("--private", action="store_true")
     parser.add_argument("--output_dir", type=str)
     parser.add_argument("--cache_dir", type=str)
@@ -60,13 +60,13 @@ def main():
     logger.info("Finished processing dataset")
     logger.info("Number of examples: {}", len(dataset))
 
-    if args.dataset_repo_id is not None:
-        if args.dataset_config_name is not None:
-            logger.info("Pushing dataset to {} (config={})", args.dataset_repo_id, args.dataset_config_name)
+    if args.output_repo_id is not None:
+        if args.output_config_name is not None:
+            logger.info("Pushing dataset to {} (config={})", args.output_repo_id, args.output_config_name)
         else:
-            logger.info("Pushing dataset to {}", args.dataset_repo_id)
+            logger.info("Pushing dataset to {}", args.output_repo_id)
 
-        dataset.push_to_hub(args.dataset_repo_id, config_name=args.dataset_config_name, private=args.private)
+        dataset.push_to_hub(args.output_repo_id, config_name=args.output_config_name, private=args.private)
         logger.info("Finished pushing dataset")
 
     if args.output_dir is not None:

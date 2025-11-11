@@ -33,8 +33,8 @@ Example for processing the `ja` (Japanese) file:
 ```sh
 uv run main.py \
 --dataset_file ja.txt.xz \
---dataset_repo_id singletongue/cc100-documents \
---dataset_config_name ja \
+--output_repo_id singletongue/cc100-documents \
+--output_config_name ja \
 --output_dir outputs/ja \
 --cache_dir cache
 ```
